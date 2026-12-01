@@ -40,7 +40,10 @@ export function reportError(error: unknown, context?: Record<string, string>): v
   }
 }
 
-export function trackEvent(name: string, properties?: Record<string, string | number | boolean>): void {
+export function trackEvent(
+  name: string,
+  properties?: Record<string, string | number | boolean>,
+): void {
   const endpoint = import.meta.env.VITE_TELEMETRY_ENDPOINT as string | undefined;
   const payload = {
     type: 'event',
@@ -80,7 +83,11 @@ export function initWebVitals(onReport?: (report: WebVitalReport) => void): () =
       rating: rateMetric('LCP', last.startTime),
     };
     onReport?.(report);
-    trackEvent('web_vital', { metric: 'LCP', value: Math.round(report.value), rating: report.rating });
+    trackEvent('web_vital', {
+      metric: 'LCP',
+      value: Math.round(report.value),
+      rating: report.rating,
+    });
   });
 
   let clsValue = 0;
