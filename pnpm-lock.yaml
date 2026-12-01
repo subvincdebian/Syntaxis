@@ -164,6 +164,8 @@ settings:
 
 importers:
 
+  packages/contracts: {}
+
   .:
     devDependencies:
       '@commitlint/cli':
