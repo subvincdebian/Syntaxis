@@ -7,3 +7,7 @@ allowBuilds:
   esbuild: true
   nx: true
   unrs-resolver: true
+
+overrides:
+  cross-spawn: '>=7.1.0'
+  undici: '>=7.30.1'
