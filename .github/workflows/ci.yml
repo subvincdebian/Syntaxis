@@ -86,10 +86,10 @@ jobs:
           VITE_SITE_URL: https://syntaxis-dev.vercel.app
 
       - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+        run: pnpm --filter web exec playwright install --with-deps chromium
 
       - name: Run Playwright E2E
-        run: npx playwright test --config=apps/web/playwright.config.ts
+        run: pnpm --filter web exec playwright test --config=playwright.config.ts
 
   lighthouse:
     needs: validate
